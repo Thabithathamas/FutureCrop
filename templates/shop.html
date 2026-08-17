@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FutureCrop - Buy Vegetables</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="container py-3">
+    <!-- Header -->
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <i class="bi bi-list fs-3 text-dark"></i>
+      <h5 class="fw-bold mb-0 text-success">Buy Vegetables</h5>
+      <a href="{{ url_for('cart') }}" class="position-relative text-dark fs-4">
+        <i class="bi bi-cart3"></i>
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-circle bg-danger text-white" style="font-size: 0.65rem;">3</span>
+      </a>
+    </div>
+
+    <!-- Search Input -->
+    <div class="input-group mb-3 shadow-sm rounded-pill overflow-hidden border-0">
+      <span class="input-group-text bg-white border-0 ps-3"><i class="bi bi-search text-muted"></i></span>
+      <input type="text" class="form-control border-0 bg-white py-2" placeholder="Search vegetables...">
+    </div>
+
+    <!-- Hero Banner -->
+    <div class="card-custom bg-gradient-green text-white p-3 mb-3 rounded-4">
+      <div class="row align-items-center">
+        <div class="col-7">
+          <h5 class="fw-bold mb-1">Fresh Vegetables</h5>
+          <p class="extra-small text-white-50 mb-2">From Farm to Your Home</p>
+          <a href="#popular" class="btn btn-light text-success btn-sm rounded-pill fw-bold px-3">Shop Now</a>
+        </div>
+        <div class="col-5 text-end">
+          <img src="https://images.unsplash.com/photo-1610348725531-843dff563e2c?w=300&auto=format&fit=crop&q=80" class="img-fluid rounded-circle" style="width: 80px; height: 80px; object-fit: cover;" alt="Produce">
+        </div>
+      </div>
+    </div>
+
+    <!-- Category Pills -->
+    <div class="d-flex gap-2 overflow-x-auto pb-2 mb-3">
+      <a href="{{ url_for('shop', category='All') }}" class="btn btn-sm {% if selected_category == 'All' %}btn-success{% else %}btn-light border{% endif %} rounded-pill fw-semibold">All</a>
+      <a href="{{ url_for('shop', category='Leafy') }}" class="btn btn-sm {% if selected_category == 'Leafy' %}btn-success{% else %}btn-light border{% endif %} rounded-pill fw-semibold">Leafy</a>
+      <a href="{{ url_for('shop', category='Fruits') }}" class="btn btn-sm {% if selected_category == 'Fruits' %}btn-success{% else %}btn-light border{% endif %} rounded-pill fw-semibold">Fruits</a>
+      <a href="{{ url_for('shop', category='Root') }}" class="btn btn-sm {% if selected_category == 'Root' %}btn-success{% else %}btn-light border{% endif %} rounded-pill fw-semibold">Root</a>
+      <a href="{{ url_for('shop', category='Others') }}" class="btn btn-sm {% if selected_category == 'Others' %}btn-success{% else %}btn-light border{% endif %} rounded-pill fw-semibold">Others</a>
+    </div>
+
+    <!-- Popular Vegetables -->
+    <div class="d-flex justify-content-between align-items-center mb-3" id="popular">
+      <h6 class="fw-bold mb-0">Popular Vegetables</h6>
+      <span class="text-success small fw-semibold">View All</span>
+    </div>
+
+    <div class="row g-3 mb-4">
+      {% for crop in crops %}
+      <div class="col-6">
+        <div class="card-custom p-2 text-center bg-white">
+          <a href="{{ url_for('product_detail', product_id=crop.id) }}" class="text-decoration-none">
+            <img src="{{ crop.image }}" class="img-fluid rounded-3 mb-2" style="height: 110px; width: 100%; object-fit: cover;" alt="{{ crop.name }}">
+            <h6 class="fw-bold text-dark mb-0">{{ crop.name }}</h6>
+            <p class="text-success fw-bold small mb-2">₹{{ "%.2f"|format(crop.price) }} /kg</p>
+          </a>
+          <div class="d-flex align-items-center justify-content-between gap-1">
+            <div class="d-flex align-items-center gap-1 bg-light rounded-pill px-2 py-1">
+              <span class="extra-small fw-bold cursor-pointer">-</span>
+              <span class="extra-small fw-bold">1</span>
+              <span class="extra-small fw-bold cursor-pointer">+</span>
+            </div>
+            <a href="{{ url_for('cart') }}" class="btn btn-success btn-sm rounded-pill extra-small px-3 fw-bold">Add</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Bottom Nav -->
+  <div class="bottom-nav">
+    <a href="{{ url_for('index') }}" class="bottom-nav-item"><i class="bi bi-house-door"></i>Home</a>
+    <a href="{{ url_for('prediction') }}" class="bottom-nav-item"><i class="bi bi-graph-up"></i>Predictions</a>
+    <a href="{{ url_for('market') }}" class="bottom-nav-item"><i class="bi bi-shop"></i>Markets</a>
+    <a href="{{ url_for('shop') }}" class="bottom-nav-item active"><i class="bi bi-bag-fill"></i>Shop</a>
+    <a href="{{ url_for('cart') }}" class="bottom-nav-item"><i class="bi bi-cart"></i>Cart</a>
+  </div>
+</body>
+</html>
